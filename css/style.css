@@ -318,6 +318,75 @@ input { font: inherit; }
 
 /* Футер */
 .ftr { background: #222; color: #888; padding: 20px 0; text-align: center; font-size: 14px; margin-top: 60px; }
+.ftr__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.ftr__logo {
+    height: 40px;
+    margin-bottom: 15px;
+}
+
+.ftr__text {
+    color: #aaa;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.ftr__contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.ftr__phone,
+.ftr__email {
+    color: #fff;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+.ftr__phone:hover,
+.ftr__email:hover { color: #452108; }
+
+.ftr__title {
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.ftr__links {
+    list-style: none;
+    padding: 0;
+}
+.ftr__links li { margin-bottom: 10px; }
+.ftr__links a {
+    color: #aaa;
+    transition: color 0.2s;
+}
+.ftr__links a:hover { color: #fff; }
+
+.ftr__bottom {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+.ftr__legal {
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+.ftr__legal a {
+    color: #888;
+    transition: color 0.2s;
+}
+.ftr__legal a:hover { color: #fff; }
 
 /* Модалка */
 .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 300; }
@@ -341,6 +410,96 @@ input { font: inherit; }
 #cartItems p { color: #666; }
 .modal__total { border-top: 1px solid #eee; padding-top: 12px; font-size: 16px; }
 
+/*  Карусель */
+.carousel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.carousel__track {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding: 10px 5px;
+    scrollbar-width: none;
+}
+.carousel__track::-webkit-scrollbar { display: none; }
+
+.rel-card {
+    flex: 0 0 220px;
+    scroll-snap-align: start;
+    background: #e8e8e8;
+    border-radius: 16px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    transition: background 0.25s ease, transform 0.25s ease;
+    cursor: pointer;
+}
+
+.rel-card:hover {
+    background: #452108;
+    transform: translateY(-3px);
+}
+.rel-card:hover .rel-card__body h3 { color: #fff; }
+.rel-card:hover .btn--dark {
+    background: #fff;
+    color: #452108;
+    transform: translateY(-2px);
+}
+
+.rel-card__img {
+    background: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+.rel-card:hover .rel-card__img { transform: scale(1.05); }
+.rel-card__img img {
+    max-height: 120px;
+    object-fit: contain;
+    transition: transform 0.35s ease;
+}
+.rel-card:hover .rel-card__img img { transform: scale(1.08); }
+
+.rel-card__body h3 {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    color: #000;
+    transition: color 0.25s ease;
+}
+
+.carousel__btn {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #452108;
+    color: #fff;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.carousel__btn:hover { background: #2a150a; }
+.carousel__btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
 /* Адаптивность */
 @media (min-width: 993px) {
     .nav { display: flex; }
@@ -401,4 +560,23 @@ input { font: inherit; }
     .prod__thumbs { flex-wrap: wrap; }
     .thumb { width: 60px; height: 60px; }
     .modal__content { width: 95%; padding: 20px 16px; }
+}
+@media (max-width: 992px) {
+    .ftr__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+    .ftr__grid { grid-template-columns: 1fr; gap: 25px; }
+    .ftr { padding: 30px 0 15px; }
+    .ftr__bottom { text-align: left; }
+    .ftr__legal { justify-content: flex-start; flex-wrap: wrap; gap: 10px; }
+}
+@media (max-width: 992px) {
+    .rel-card { flex: 0 0 200px; }
+}
+@media (max-width: 767px) {
+    .rel-card { flex: 0 0 160px; padding: 12px; }
+    .rel-card__img { padding: 10px; }
+    .rel-card__img img { max-height: 100px; }
+    .rel-card__body h3 { font-size: 13px; }
+    .carousel__btn { width: 36px; height: 36px; font-size: 16px; }
 }

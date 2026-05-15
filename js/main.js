@@ -146,4 +146,25 @@ document.addEventListener('DOMContentLoaded', function() {
     style.textContent = `@keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}`;
     document.head.appendChild(style);
     
+    // Карусель
+    const carouselTrack = document.querySelector('.carousel__track');
+    const prevBtn = document.querySelector('.carousel__btn--prev');
+    const nextBtn = document.querySelector('.carousel__btn--next');
+
+    if (carouselTrack && prevBtn && nextBtn) {
+        const scrollAmount = 235;
+        
+        prevBtn.addEventListener('click', () => {
+            carouselTrack.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            carouselTrack.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        });
+        
+        carouselTrack.addEventListener('scroll', () => {
+            prevBtn.disabled = carouselTrack.scrollLeft <= 0;
+            nextBtn.disabled = carouselTrack.scrollLeft + carouselTrack.clientWidth >= carouselTrack.scrollWidth - 1;
+        });
+    }
 });
